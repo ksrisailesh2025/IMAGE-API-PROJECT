@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.env
+.venv
+venv/
+*.zip
+volume/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+
+# local runtime artefacts
+scripts/.base_url
+
+# sample/test files used while iterating locally
+cats.jpg
+payload.json
+

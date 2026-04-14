@@ -1,0 +1,32 @@
+services:
+  localstack:
+    image: localstack/localstack:3.0
+    container_name: image-api-localstack
+    ports:
+      - "4566:4566"
+      - "4510-4559:4510-4559"
+    environment:
+      - SERVICES=s3,dynamodb,lambda,apigateway,iam,sts,logs
+      - DEFAULT_REGION=us-east-1
+      - AWS_DEFAULT_REGION=us-east-1
+      - AWS_ACCESS_KEY_ID=test
+      - AWS_SECRET_ACCESS_KEY=test
+      # Keep this a community-edition instance. If LOCALSTACK_AUTH_TOKEN
+      # leaks in from your shell, LocalStack tries to start in Pro mode
+      # and dies with a license error. Blank these explicitly.
+      - LOCALSTACK_AUTH_TOKEN=
+      - LOCALSTACK_API_KEY=
+      - ACTIVATE_PRO=0
+      # No state persistence — a dirty volume caused Pro-mode ghosts once,
+      # and for dev a fresh start every `up` is what we actually want.
+      - PERSISTENCE=0
+      - DEBUG=0
+    volumes:
+      # LocalStack spawns Lambda execution containers via the host daemon.
+      - "/var/run/docker.sock:/var/run/docker.sock"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:4566/_localstack/health | grep -q '\"s3\": \"available\"'"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
